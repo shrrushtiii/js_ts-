@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Count <span id = "count">0</span></p>
+        <button onclick="inc()">Increment</button>
+        <button id="clearButton" onclick="clearCount()">clear</button>
+        <script>
+            let count = Number(localStorage.getItem("count"))
+            document.getElementById("count").textContent=count
+            function inc(){
+                count++
+                localStorage.setItem("count",count)
+                document.getElementById("count").textContent=count
+            }
+            function clearCount(){
+                localStorage.removeItem("count")
+                count=0
+                document.getElementById("count").textContent=count
+            }
+        </script>
+</body>
+</html>
